@@ -164,6 +164,11 @@ curl -sG 'https://service.precog.markets/api/v1/markets/' \
   --data-urlencode 'status=OPEN' \
   --data-urlencode 'search=<primary_term>' \
   --data-urlencode 'ordering=end_at'
+curl -sG 'https://service.precog.markets/api/v1/markets/' \
+  --data-urlencode 'chain_id=1' \
+  --data-urlencode 'status=OPEN' \
+  --data-urlencode 'search=<primary_term>' \
+  --data-urlencode 'ordering=end_at'
 ```
 
 If the user provides a master market id, add
@@ -204,6 +209,12 @@ curl -sG 'https://service.precog.markets/api/v1/upcoming-markets/' \
   --data-urlencode 'chain_id=42161' \
   --data-urlencode 'search=<primary_term>' \
   --data-urlencode 'ordering=end_at'
+curl -sG 'https://service.precog.markets/api/v1/upcoming-markets/' \
+  --data-urlencode 'status=VALIDATED' \
+  --data-urlencode 'status=FUNDED' \
+  --data-urlencode 'chain_id=1' \
+  --data-urlencode 'search=<primary_term>' \
+  --data-urlencode 'ordering=end_at'
 ```
 
 Use `id`, `chain_id`, `question`, `status`, `collateral_symbol`,
@@ -211,7 +222,7 @@ Use `id`, `chain_id`, `question`, `status`, `collateral_symbol`,
 `market_id`, `master`. `id` is the upcoming market id; `market_id` and `master`
 are the deployed market id and master address when available. The response may
 be a list or `{ "count": ..., "results": [...] }`; handle both. Keep only
-`chain_id` 8453 or 42161.
+`chain_id` 1, 8453 or 42161.
 
 `search` is a single case-insensitive substring filter on the question name.
 It accepts spaces but does not tokenize terms. Use a contiguous phrase or the
